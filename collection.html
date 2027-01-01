@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collections - KALPNA</title>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cloudflare.com">
+  <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.9.1/remixicon.css" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #F8FAFC;
+      color: #0B0E26;
+    }
+
+    /* ================= EXACT KALPNA HEADER CSS ================= */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #0B0E26;
+      padding: 12px 69px;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      border-bottom: 1px solid #2E345E;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .k-box {
+      position: relative;
+      width: 24px;
+      height: 26px;
+    }
+
+    .k-dark {
+      position: absolute;
+      inset: 0;
+      background-color: #2563EB;
+      clip-path: polygon(35% 48%, 100% 100%, 68% 100%, 22% 62%);
+    }
+
+    .k-light {
+      position: absolute;
+      inset: 0;
+      background-color: #38BDF8;
+      clip-path: polygon(0 0, 26% 0, 26% 42%, 72% 0, 100% 0, 26% 68%, 26% 100%, 0 100%);
+    }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: #FFFFFF;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      border-radius: 25px;
+      padding: 12px 18px;
+      width: 450px;
+      background-color: #1E2242;
+      border: 1px solid #2E345E;
+    }
+
+    .search-box i {
+      color: #94A3B8;
+      margin-right: 10px;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      background-color: transparent;
+      width: 100%;
+      font-size: 14px;
+      color: #FFFFFF;
+    }
+
+    .search-box input::placeholder {
+      color: #94A3B8;
+    }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .header-icons a {
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+
+    .header-icons a:hover {
+      transform: translateY(-2px);
+    }
+
+    .header-icons i {
+      color: #FFFFFF;
+      font-size: 20px;
+    }
+
+    .header-icons a:hover i {
+      color: #38BDF8;
+    }
+
+    .main-bag {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .badge {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background-color: #2563EB;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }
+
+    /* ================= SUB-NAV BAR ================= */
+    .sub-nav {
+      background-color: #161A3A;
+      padding: 12px 69px;
+      display: flex;
+      gap: 30px;
+      border-bottom: 1px solid #2E345E;
+      overflow-x: auto;
+    }
+
+    .sub-nav a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 500;
+      padding-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    .sub-nav a.active {
+      color: #FFFFFF;
+      border-bottom: 2px solid #FF6B6B;
+    }
+
+    /* ================= COLLECTIONS HERO & BANNERS ================= */
+    .col-hero {
+      background: linear-gradient(135deg, #0B0E26, #1E2242);
+      color: white;
+      padding: 45px 69px;
+      text-align: center;
+    }
+
+    .col-hero h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .col-hero span {
+      color: #FF6B6B;
+    }
+
+    .col-hero p {
+      color: #94A3B8;
+      font-size: 15px;
+    }
+
+    .collections-wrapper {
+      max-width: 1250px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+    }
+
+    /* Featured Theme Banners */
+    .theme-banners {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      margin-bottom: 45px;
+    }
+
+    .theme-card {
+      position: relative;
+      height: 240px;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 6px 16px rgba(11, 14, 38, 0.08);
+    }
+
+    .theme-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .theme-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .theme-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 14, 38, 0.9), rgba(11, 14, 38, 0.2));
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: white;
+    }
+
+    .theme-badge {
+      background: #FF6B6B;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      width: fit-content;
+      margin-bottom: 8px;
+    }
+
+    .theme-overlay h3 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .theme-overlay p {
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+
+    /* Section Header */
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      border-bottom: 2px solid #E2E8F0;
+      padding-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      font-size: 22px;
+      color: #0B0E26;
+    }
+
+    /* Collection Items Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 24px;
+      margin-bottom: 45px;
+    }
+
+    .product-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(11, 14, 38, 0.04);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 22px rgba(11, 14, 38, 0.09);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 220px;
+      background: #F1F5F9;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .col-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #2563EB;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .product-details {
+      padding: 16px;
+    }
+
+    .product-cat {
+      font-size: 12px;
+      color: #64748B;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .product-details h4 {
+      font-size: 16px;
+      color: #0B0E26;
+      margin: 6px 0 12px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .new-price {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0B0E26;
+    }
+
+    .add-cart-btn {
+      background: #0B0E26;
+      color: #FFFFFF;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    .add-cart-btn:hover {
+      background: #2563EB;
+    }
+
+    /* ================= EXACT KALPNA FOOTER CSS ================= */
+    .main-footer {
+      background-color: #0B0E26;
+      color: #FFFFFF;
+      padding: 45px 0 25px;
+      border-top: 1px solid #2E345E;
+    }
+
+    .footer-newsletter {
+      width: 90%;
+      max-width: 1300px;
+      margin: 0 auto 40px;
+      background-color: #161A3A;
+      border: 1px solid #2E345E;
+      border-radius: 16px;
+      padding: 25px 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .newsletter-text h3 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .newsletter-text p {
+      font-size: 13.5px;
+      color: #94A3B8;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form input {
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid #2E345E;
+      background-color: #0B0E26;
+      color: #FFFFFF;
+      width: 270px;
+      outline: none;
+    }
+
+    .newsletter-form button {
+      padding: 12px 22px;
+      border-radius: 8px;
+      border: none;
+      background-color: #2563EB;
+      color: #FFFFFF;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .footer-grid {
+      width: 90%;
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr 1.1fr;
+      gap: 30px;
+      padding-bottom: 35px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .footer-logo-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid #38BDF8;
+    }
+
+    .footer-brand span {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .brand-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #94A3B8;
+      margin-bottom: 18px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer-socials a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #161A3A;
+      border: 1px solid #2E345E;
+      color: #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .footer-column h4 {
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-column ul li a {
+      text-decoration: none;
+      color: #94A3B8;
+      font-size: 13.5px;
+    }
+
+    .app-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 185px;
+    }
+
+    .store-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background-color: #161A3A;
+      border: 1px solid #2E345E;
+      border-radius: 10px;
+      padding: 8px 14px;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+
+    .store-btn i {
+      font-size: 22px;
+      color: #38BDF8;
+    }
+
+    .btn-text span {
+      font-size: 9px;
+      color: #CBD5E1;
+      display: block;
+    }
+
+    .btn-text strong {
+      font-size: 14px;
+    }
+
+    .footer-copyright {
+      width: 90%;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      font-size: 12.5px;
+      color: #94A3B8;
+    }
+
+    .payment-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pay-pill {
+      background-color: #161A3A;
+      border: 1px solid #2E345E;
+      color: #E2E8F0;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .legal-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .legal-links a {
+      text-decoration: none;
+      color: #94A3B8;
+    }
+
+    @media (max-width: 900px) {
+      header, .sub-nav { padding: 12px 20px; }
+      .search-box { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= EXACT HEADER ================= -->
+  <header>
+    <div>
+      <a href="./index.html" class="logo" id="brand-logo">
+        <div class="k-box">
+          <div class="k-dark"></div>
+          <div class="k-light"></div>
+        </div>
+        <span class="brand-name">KALPNA</span>
+      </a>
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="header-search-input" placeholder="Search collections & styles...">
+    </div>
+
+    <div class="header-icons">
+      <a href="#" id="user-icon-btn" title="Account"><i class="fa-regular fa-user"></i></a>
+      <a href="#" id="heart-icons" title="Wishlist"><i class="fa-regular fa-heart"></i></a>
+      <a href="./card.html" class="cart-icon" id="cart-icon-btn" title="Shopping Bag">
+        <span class="main-bag">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="badge" id="bag-badge">0</span>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Navigation Strip -->
+  <nav class="sub-nav">
+    <a href="./index.html">Home</a>
+    <a href="./Categories.html">Categories</a>
+    <a href="./collection.html" class="active">Collections</a>
+    <a href="./deals.html">Deals</a>
+    <a href="./creators.html">Creators</a>
+    <a href="./giftcards.html">Gift Cards</a>
+  </nav>
+
+  <!-- Collections Hero Banner -->
+  <section class="col-hero">
+    <h1>Curated <span>Collections</span> 2026</h1>
+    <p>Season, occasion aur trend ke mutabiq tayar kiye gaye khaas style bundles.</p>
+  </section>
+
+  <!-- Main Content -->
+  <main class="collections-wrapper">
+
+    <!-- 3 Featured Theme Collection Cards -->
+    <div class="theme-banners">
+      <div class="theme-card" onclick="filterCollection('winter')">
+        <img src="./img/jacketthree.jpg" alt="Winter Essentials">
+        <div class="theme-overlay">
+          <span class="theme-badge">SEASONAL</span>
+          <h3>Winter Essentials 2026</h3>
+          <p>Coats, Boots &amp; Warm Accessories</p>
+        </div>
+      </div>
+
+      <div class="theme-card" onclick="filterCollection('festive')">
+        <img src="./img/girlsheelone.jpg" alt="Wedding & Festive">
+        <div class="theme-overlay">
+          <span class="theme-badge" style="background:#2563EB;">LUXURY</span>
+          <h3>Wedding &amp; Festive</h3>
+          <p>Party Wear, Heels &amp; Clutches</p>
+        </div>
+      </div>
+
+      <div class="theme-card" onclick="filterCollection('streetwear')">
+        <img src="./img/jacketgirls.jpg" alt="Urban Streetwear">
+        <div class="theme-overlay">
+          <span class="theme-badge" style="background:#059669;">TRENDING</span>
+          <h3>Urban Streetwear</h3>
+          <p>Sneakers, Hoodies &amp; Tech Gear</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collection Products Heading -->
+    <div class="section-heading">
+      <h2 id="collection-title">All Collection Pieces</h2>
+      <button onclick="filterCollection('all')" style="background:#0B0E26; color:white; border:none; padding:8px 16px; border-radius:6px; cursor:pointer; font-size:13px;">Show All</button>
+    </div>
+
+    <!-- Products Grid (Apni Photos src="" mein lagayein) -->
+    <div class="products-grid">
+
+      <!-- Item 1: Winter -->
+      <div class="product-card" data-col="winter">
+        <div class="product-img">
+          <span class="col-tag">Winter Edit</span>
+          <img src="./img/Woolen Overcoat & Scarf Set.jpg" alt="Woolen Overcoat & Scarf Set">
+        </div>
+        <div class="product-details">
+          <span class="product-cat">Winter Essentials</span>
+          <h4>Woolen Overcoat &amp; Scarf Set</h4>
+          <div class="price-row">
+            <span class="new-price">Rs. 6,900</span>
+            <button class="add-cart-btn" title="Add to Bag"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 2: Winter -->
+      <div class="product-card" data-col="winter">
+        <div class="product-img">
+          <span class="col-tag">Winter Edit</span>
+          <img src="./img/Suede Chelsea Ankle Boots.jpg" alt="Suede Chelsea Ankle Boots">
+        </div>
+        <div class="product-details">
+          <span class="product-cat">Winter Essentials</span>
+          <h4>Suede Chelsea Ankle Boots</h4>
+          <div class="price-row">
+            <span class="new-price">Rs. 5,400</span>
+            <button class="add-cart-btn" title="Add to Bag"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 3: Festive -->
+      <div class="product-card" data-col="festive">
+        <div class="product-img">
+          <span class="col-tag" style="background:#FF6B6B;">Festive Edit</span>
+          <img src="./img/PartyClutch.jpg" alt="Embroidered Velvet Clutch">
+        </div>
+        <div class="product-details">
+          <span class="product-cat">Wedding &amp; Festive</span>
+          <h4>Embroidered Velvet Clutch</h4>
+          <div class="price-row">
+            <span class="new-price">Rs. 3,200</span>
+            <button class="add-cart-btn" title="Add to Bag"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 4: Festive -->
+      <div class="product-card" data-col="festive">
+        <div class="product-img">
+          <span class="col-tag" style="background:#FF6B6B;">Festive Edit</span>
+          <img src="./img/Crystal Embellished Heels.jpg" alt="Crystal Embellished Heels">
+        </div>
+        <div class="product-details">
+          <span class="product-cat">Wedding &amp; Festive</span>
+          <h4>Crystal Embellished Heels</h4>
+          <div class="price-row">
+            <span class="new-price">Rs. 4,800</span>
+            <button class="add-cart-btn" title="Add to Bag"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 5: Streetwear -->
+      <div class="product-card" data-col="streetwear">
+        <div class="product-img">
+          <span class="col-tag" style="background:#059669;">Streetwear</span>
+          <img src="./img/Chunky High-Top Sneakers.jpg" alt="Chunky High-Top Sneakers">
+        </div>
+        <div class="product-details">
+          <span class="product-cat">Urban Streetwear</span>
+          <h4>Chunky High-Top Sneakers</h4>
+          <div class="price-row">
+            <span class="new-price">Rs. 4,500</span>
+            <button class="add-cart-btn" title="Add to Bag"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 6: Streetwear -->
+      <div class="product-card" data-col="streetwear">
+        <div class="product-img">
+          <span class="col-tag" style="background:#059669;">Streetwear</span>
+          <img src="./img/Noise-Cancelling Headphones.jpg" alt="Noise-Cancelling Headphones">
+        </div>
+        <div class="product-details">
+          <span class="product-cat">Urban Streetwear</span>
+          <h4>Noise-Cancelling Headphones</h4>
+          <div class="price-row">
+            <span class="new-price">Rs. 7,200</span>
+            <button class="add-cart-btn" title="Add to Bag"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ================= EXACT FOOTER ================= -->
+  <footer class="main-footer">
+    <div class="footer-newsletter">
+      <div class="newsletter-text">
+        <h3>Join the KALPNA Club</h3>
+        <p>Subscribe for exclusive deals, new arrivals &amp; 15% off your first order.</p>
+      </div>
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="email" id="newsletter-email" placeholder="Enter your email address..." required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-column brand-col">
+        <div class="footer-brand">
+          <img src="./img/klapna.jpg" alt="KALPNA Logo" class="footer-logo-img">
+          <span>KALPNA</span>
+        </div>
+        <p class="brand-desc">
+          Your trusted destination for fashion, smart electronics, beauty, and modern home essentials delivered across Pakistan.
+        </p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+       <div class="footer-column">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="./Categories.html">Categories</a></li>
+          <li><a href="./collection.html">Collections</a></li>
+          <li><a href="./deals.html">Flash Deals</a></li>
+          <li><a href="./giftcards.html">Gift Cards</a></li>
+          <li><a href="./index.html">New Arrivals</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns &amp; Refunds</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>About KALPNA</h4>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Affiliates</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Get the App</h4>
+        <div class="app-buttons">
+          <a href="#" class="store-btn">
+            <i class="fa-brands fa-apple"></i>
+            <div class="btn-text">
+              <span>Download on the</span>
+              <strong>App Store</strong>
+            </div>
+          </a>
+          <a href="#" class="store-btn">
+            <i class="fa-brands fa-google-play"></i>
+            <div class="btn-text">
+              <span>GET IT ON</span>
+              <strong>Google Play</strong>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-copyright">
+      <p>&copy; 2026 KALPNA. All Rights Reserved.</p>
+      <div class="payment-badges">
+        <span class="pay-pill"><i class="fa-brands fa-cc-visa"></i> VISA</span>
+        <span class="pay-pill"><i class="fa-brands fa-cc-mastercard"></i> Mastercard</span>
+        <span class="pay-pill">JazzCash</span>
+        <span class="pay-pill">EasyPaisa</span>
+        <span class="pay-pill">COD</span>
+      </div>
+      <div class="legal-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    function filterCollection(theme) {
+      const cards = document.querySelectorAll(".product-card");
+      const title = document.getElementById("collection-title");
+
+      if (theme === "winter") title.innerText = "Winter Essentials 2026";
+      else if (theme === "festive") title.innerText = "Wedding & Festive Collection";
+      else if (theme === "streetwear") title.innerText = "Urban Streetwear Collection";
+      else title.innerText = "All Collection Pieces";
+
+      cards.forEach(function (card) {
+        if (theme === "all" || card.getAttribute("data-col") === theme) {
+          card.style.display = "flex";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const bagBadge = document.getElementById("bag-badge");
+      const addBtns = document.querySelectorAll(".add-cart-btn");
+      const searchInput = document.getElementById("header-search-input");
+      const productCards = document.querySelectorAll(".product-card");
+
+      let myBag = JSON.parse(localStorage.getItem("kalpnaBag")) || [];
+      if (bagBadge) {
+        bagBadge.innerText = myBag.length;
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("keyup", function () {
+          const query = searchInput.value.toLowerCase().trim();
+          productCards.forEach(function (card) {
+            const title = card.querySelector("h4").innerText.toLowerCase();
+            const cat = card.querySelector(".product-cat").innerText.toLowerCase();
+            card.style.display = (title.includes(query) || cat.includes(query)) ? "flex" : "none";
+          });
+        });
+      }
+
+      addBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const card = btn.closest(".product-card");
+          const name = card.querySelector("h4").innerText;
+          const priceStr = card.querySelector(".new-price").innerText;
+          const img = card.querySelector(".product-img img").src;
+          const priceNum = parseInt(priceStr.replace(/[^0-9]/g, ""));
+
+          myBag.push({ name: name, priceStr: priceStr, priceNum: priceNum, img: img });
+          localStorage.setItem("kalpnaBag", JSON.stringify(myBag));
+          bagBadge.innerText = myBag.length;
+
+          btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+          btn.style.backgroundColor = "#059669";
+          setTimeout(function () {
+            btn.innerHTML = '<i class="fa-solid fa-cart-plus"></i>';
+            btn.style.backgroundColor = "#0B0E26";
+          }, 800);
+        });
+      });
+    });
+  </script>
+  <!-- AI Assistant Script -->
+  <script src="./ai-assistant.js"></script>
+    <script src="./search.js"></script>
+</body>
+</html>

@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flash Deals & Offers - KALPNA</title>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cloudflare.com">
+  <link rel="stylesheet" href="style.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.9.1/remixicon.css" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #F8FAFC;
+      color: #0B0E26;
+    }
+
+    /* ================= EXACT KALPNA HEADER CSS ================= */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #0B0E26;
+      padding: 12px 69px;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      border-bottom: 1px solid #2E345E;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .k-box {
+      position: relative;
+      width: 24px;
+      height: 26px;
+    }
+
+    .k-dark {
+      position: absolute;
+      inset: 0;
+      background-color: #2563EB;
+      clip-path: polygon(35% 48%, 100% 100%, 68% 100%, 22% 62%);
+    }
+
+    .k-light {
+      position: absolute;
+      inset: 0;
+      background-color: #38BDF8;
+      clip-path: polygon(0 0, 26% 0, 26% 42%, 72% 0, 100% 0, 26% 68%, 26% 100%, 0 100%);
+    }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: #FFFFFF;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      border-radius: 25px;
+      padding: 12px 18px;
+      width: 450px;
+      background-color: #1E2242;
+      border: 1px solid #2E345E;
+    }
+
+    .search-box i {
+      color: #94A3B8;
+      margin-right: 10px;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      background-color: transparent;
+      width: 100%;
+      font-size: 14px;
+      color: #FFFFFF;
+    }
+
+    .search-box input::placeholder {
+      color: #94A3B8;
+    }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .header-icons a {
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+
+    .header-icons a:hover {
+      transform: translateY(-2px);
+    }
+
+    .header-icons i {
+      color: #FFFFFF;
+      font-size: 20px;
+    }
+
+    .header-icons a:hover i {
+      color: #38BDF8;
+    }
+
+    .main-bag {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .badge {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background-color: #2563EB;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }
+
+    /* ================= SUB-NAV BAR ================= */
+    .sub-nav {
+      background-color: #161A3A;
+      padding: 12px 69px;
+      display: flex;
+      gap: 30px;
+      border-bottom: 1px solid #2E345E;
+      overflow-x: auto;
+    }
+
+    .sub-nav a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 500;
+      padding-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    .sub-nav a.active {
+      color: #FFFFFF;
+      border-bottom: 2px solid #FF6B6B;
+    }
+
+    /* ================= FLASH DEALS HERO & COUNTDOWN ================= */
+    .deals-hero {
+      background: linear-gradient(135deg, #0B0E26 0%, #1E2242 60%, #7F1D1D 100%);
+      color: white;
+      padding: 45px 69px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .deals-hero-text h1 {
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
+    .deals-hero-text span {
+      color: #FF6B6B;
+    }
+
+    .deals-hero-text p {
+      color: #CBD5E1;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .promo-pill {
+      display: inline-block;
+      background: rgba(255, 107, 107, 0.2);
+      border: 1px dashed #FF6B6B;
+      color: #FF6B6B;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .timer-box-wrap {
+      background: rgba(11, 14, 38, 0.75);
+      border: 1px solid #2E345E;
+      padding: 18px 25px;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .timer-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #94A3B8;
+      margin-bottom: 10px;
+    }
+
+    .timer-digits {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .time-unit {
+      background: #FF6B6B;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+      min-width: 62px;
+    }
+
+    .time-unit strong {
+      font-size: 22px;
+      display: block;
+    }
+
+    .time-unit small {
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    /* ================= DEALS PRODUCTS GRID ================= */
+    .deals-container {
+      max-width: 1250px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(11, 14, 38, 0.05);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 22px rgba(11, 14, 38, 0.1);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 220px;
+      background: #F1F5F9;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 20px;
+    }
+
+    .product-details {
+      padding: 16px;
+    }
+
+    .product-cat {
+      font-size: 12px;
+      color: #DC2626;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .product-details h4 {
+      font-size: 16px;
+      color: #0B0E26;
+      margin: 6px 0 10px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .old-price {
+      font-size: 13px;
+      color: #94A3B8;
+      text-decoration: line-through;
+    }
+
+    .new-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: #059669;
+    }
+
+    .add-cart-btn {
+      background: #0B0E26;
+      color: #FFFFFF;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    .add-cart-btn:hover {
+      background: #DC2626;
+    }
+
+    /* ================= EXACT KALPNA FOOTER CSS ================= */
+    .main-footer {
+      background-color: #0B0E26;
+      color: #FFFFFF;
+      padding: 45px 0 25px;
+      border-top: 1px solid #2E345E;
+    }
+
+    .footer-newsletter {
+      width: 90%;
+      max-width: 1300px;
+      margin: 0 auto 40px;
+      background-color: #161A3A;
+      border: 1px solid #2E345E;
+      border-radius: 16px;
+      padding: 25px 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .newsletter-text h3 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .newsletter-text p {
+      font-size: 13.5px;
+      color: #94A3B8;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form input {
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid #2E345E;
+      background-color: #0B0E26;
+      color: #FFFFFF;
+      width: 270px;
+      outline: none;
+    }
+
+    .newsletter-form button {
+      padding: 12px 22px;
+      border-radius: 8px;
+      border: none;
+      background-color: #2563EB;
+      color: #FFFFFF;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .footer-grid {
+      width: 90%;
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr 1.1fr;
+      gap: 30px;
+      padding-bottom: 35px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .footer-logo-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid #38BDF8;
+    }
+
+    .footer-brand span {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .brand-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #94A3B8;
+      margin-bottom: 18px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer-socials a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #161A3A;
+      border: 1px solid #2E345E;
+      color: #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .footer-column h4 {
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-column ul li a {
+      text-decoration: none;
+      color: #94A3B8;
+      font-size: 13.5px;
+    }
+
+    .app-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 185px;
+    }
+
+    .store-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background-color: #161A3A;
+      border: 1px solid #2E345E;
+      border-radius: 10px;
+      padding: 8px 14px;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+
+    .store-btn i {
+      font-size: 22px;
+      color: #38BDF8;
+    }
+
+    .btn-text span {
+      font-size: 9px;
+      color: #CBD5E1;
+      display: block;
+    }
+
+    .btn-text strong {
+      font-size: 14px;
+    }
+
+    .footer-copyright {
+      width: 90%;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      font-size: 12.5px;
+      color: #94A3B8;
+    }
+
+    .payment-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pay-pill {
+      background-color: #161A3A;
+      border: 1px solid #2E345E;
+      color: #E2E8F0;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .legal-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .legal-links a {
+      text-decoration: none;
+      color: #94A3B8;
+    }
+
+    @media (max-width: 900px) {
+      header, .sub-nav, .deals-hero { padding: 15px 20px; }
+      .search-box { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= EXACT HEADER ================= -->
+  <header>
+    <div>
+      <a href="./index.html" class="logo" id="brand-logo">
+        <div class="k-box">
+          <div class="k-dark"></div>
+          <div class="k-light"></div>
+        </div>
+        <span class="brand-name">KALPNA</span>
+      </a>
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="header-search-input" placeholder="Search flash deals & discounts...">
+    </div>
+
+    <div class="header-icons">
+      <a href="#" id="user-icon-btn" title="Account"><i class="fa-regular fa-user"></i></a>
+      <a href="#" id="heart-icons" title="Wishlist"><i class="fa-regular fa-heart"></i></a>
+      <a href="./card.html" class="cart-icon" id="cart-icon-btn" title="Shopping Bag">
+        <span class="main-bag">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="badge" id="bag-badge">0</span>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Navigation Strip -->
+  <nav class="sub-nav">
+    <a href="./index.html">Home</a>
+    <a href="./Categories.html">Categories</a>
+    <a href="./collection.html">Collections</a>
+    <a href="./deals.html" class="active">Deals</a>
+    <a href="./creators.html">Creators</a>
+    <a href="./giftcards.html">Gift Cards</a>
+  </nav>
+
+  <!-- Flash Deals Hero + Live Countdown Timer -->
+  <section class="deals-hero">
+    <div class="deals-hero-text">
+      <h1>Mega <span>Flash Deals</span> Up To 50% OFF</h1>
+      <p>Limited time offers — aaj hi order karein aur bhari bachat payein!</p>
+      <span class="promo-pill"><i class="fa-solid fa-tag"></i> Use Code: KALPNA15 for Extra 15% OFF</span>
+    </div>
+
+    <div class="timer-box-wrap">
+      <div class="timer-label">Sale Ends In</div>
+      <div class="timer-digits">
+        <div class="time-unit">
+          <strong id="deal-hrs">04</strong>
+          <small>Hours</small>
+        </div>
+        <div class="time-unit">
+          <strong id="deal-mins">35</strong>
+          <small>Mins</small>
+        </div>
+        <div class="time-unit">
+          <strong id="deal-secs">50</strong>
+          <small>Secs</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DISCOUNTED PRODUCTS GRID ================= -->
+  <main class="deals-container">
+    <div class="products-grid">
+
+      <!-- Deal 1 -->
+      <div class="product-card">
+        <div class="product-img">
+          <span class="discount-badge">50% OFF</span>
+          <img src="./img/shoesfive.jpg" alt="Pro Running Sneakers">
+        </div>
+        <div class="product-details">
+          <span class="product-cat">Flash Deal</span>
+          <h4>Pro Running Sneakers</h4>
+          <div class="price-row">
+            <div class="price-group">
+              <span class="old-price">Rs. 6,000</span>
+              <span class="new-price">Rs. 3,000</span>
+            </div>
+            <button class="add-cart-btn" title="Add to Bag"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deal 2 -->
+      <div class="product-card">
+        <div class="product-img">
+          <span class="discount-badge">40% OFF</span>
+          <img src="./img/headphonetwo.jpg" alt="Wireless Bass Headphones">
+        </div>
+        <div class="product-details">
+          <span class="product-cat">Hot Offer</span>
+          <h4>Wireless Bass Headphones</h4>
+          <div class="price-row">
+            <div class="price-group">
+              <span class="old-price">Rs. 7,500</span>
+              <span class="new-price">Rs. 4,500</span>
+            </div>
+            <button class="add-cart-btn" title="Add to Bag"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deal 3 -->
+      <div class="product-card">
+        <div class="product-img">
+          <span class="discount-badge">35% OFF</span>
+          <img src="./img/Leather Crossbody Handbag.jpg" alt="Designer Leather Handbag">
+        </div>
+        <div class="product-details">
+          <span class="product-cat">Limited Stock</span>
+          <h4>Designer Leather Handbag</h4>
+          <div class="price-row">
+            <div class="price-group">
+              <span class="old-price">Rs. 4,600</span>
+              <span class="new-price">Rs. 2,990</span>
+            </div>
+            <button class="add-cart-btn" title="Add to Bag"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deal 4 -->
+      <div class="product-card">
+        <div class="product-img">
+          <span class="discount-badge">45% OFF</span>
+          <img src="./img/AMOLED Calling Smartwatch Ultra.jpg" alt="Smart Watch Series Ultra">
+        </div>
+        <div class="product-details">
+          <span class="product-cat">Mega Saver</span>
+          <h4>Smart Watch Series Ultra</h4>
+          <div class="price-row">
+            <div class="price-group">
+              <span class="old-price">Rs. 8,000</span>
+              <span class="new-price">Rs. 4,400</span>
+            </div>
+            <button class="add-cart-btn" title="Add to Bag"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deal 5 -->
+      <div class="product-card">
+        <div class="product-img">
+          <span class="discount-badge">BUY 1 GET 1</span>
+          <img src="./img/Glow Skincare Combo Pack.jpg" alt="Glow Skincare Combo Pack">
+        </div>
+        <div class="product-details">
+          <span class="product-cat">Bundle Deal</span>
+          <h4>Glow Skincare Combo Pack</h4>
+          <div class="price-row">
+            <div class="price-group">
+              <span class="old-price">Rs. 4,000</span>
+              <span class="new-price">Rs. 2,200</span>
+            </div>
+            <button class="add-cart-btn" title="Add to Bag"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deal 6 -->
+      <div class="product-card">
+        <div class="product-img">
+          <span class="discount-badge">30% OFF</span>
+          <img src="./img/jacketgirls.jpg" alt="Winter Quilted Jacket">
+        </div>
+        <div class="product-details">
+          <span class="product-cat">Clearance</span>
+          <h4>Winter Quilted Jacket</h4>
+          <div class="price-row">
+            <div class="price-group">
+              <span class="old-price">Rs. 6,500</span>
+              <span class="new-price">Rs. 4,550</span>
+            </div>
+            <button class="add-cart-btn" title="Add to Bag"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ================= EXACT FOOTER ================= -->
+  <footer class="main-footer">
+    <div class="footer-newsletter">
+      <div class="newsletter-text">
+        <h3>Join the KALPNA Club</h3>
+        <p>Subscribe for exclusive deals, new arrivals &amp; 15% off your first order.</p>
+      </div>
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="email" id="newsletter-email" placeholder="Enter your email address..." required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-column brand-col">
+        <div class="footer-brand">
+          <img src="./img/klapna.jpg" alt="KALPNA Logo" class="footer-logo-img">
+          <span>KALPNA</span>
+        </div>
+        <p class="brand-desc">
+          Your trusted destination for fashion, smart electronics, beauty, and modern home essentials delivered across Pakistan.
+        </p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="./Categories.html">Categories</a></li>
+          <li><a href="./collection.html">Collections</a></li>
+          <li><a href="./deals.html">Flash Deals</a></li>
+          <li><a href="./giftcards.html">Gift Cards</a></li>
+          <li><a href="./index.html">New Arrivals</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns &amp; Refunds</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>About KALPNA</h4>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Affiliates</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Get the App</h4>
+        <div class="app-buttons">
+          <a href="#" class="store-btn">
+            <i class="fa-brands fa-apple"></i>
+            <div class="btn-text">
+              <span>Download on the</span>
+              <strong>App Store</strong>
+            </div>
+          </a>
+          <a href="#" class="store-btn">
+            <i class="fa-brands fa-google-play"></i>
+            <div class="btn-text">
+              <span>GET IT ON</span>
+              <strong>Google Play</strong>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-copyright">
+      <p>&copy; 2026 KALPNA. All Rights Reserved.</p>
+      <div class="payment-badges">
+        <span class="pay-pill"><i class="fa-brands fa-cc-visa"></i> VISA</span>
+        <span class="pay-pill"><i class="fa-brands fa-cc-mastercard"></i> Mastercard</span>
+        <span class="pay-pill">JazzCash</span>
+        <span class="pay-pill">EasyPaisa</span>
+        <span class="pay-pill">COD</span>
+      </div>
+      <div class="legal-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT (Live Timer + Search + Add to Cart) ================= -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const bagBadge = document.getElementById("bag-badge");
+      const addBtns = document.querySelectorAll(".add-cart-btn");
+      const searchInput = document.getElementById("header-search-input");
+      const productCards = document.querySelectorAll(".product-card");
+
+      // 1. Saved Bag Count Load Karein
+      let myBag = JSON.parse(localStorage.getItem("kalpnaBag")) || [];
+      if (bagBadge) {
+        bagBadge.innerText = myBag.length;
+      }
+
+      // 2. Live Countdown Timer
+      const hrsEl = document.getElementById("deal-hrs");
+      const minsEl = document.getElementById("deal-mins");
+      const secsEl = document.getElementById("deal-secs");
+      let totalSecs = (4 * 3600) + (35 * 60) + 50;
+
+      setInterval(function () {
+        if (totalSecs > 0) {
+          totalSecs--;
+          let h = Math.floor(totalSecs / 3600);
+          let m = Math.floor((totalSecs % 3600) / 60);
+          let s = totalSecs % 60;
+          hrsEl.innerText = h < 10 ? "0" + h : h;
+          minsEl.innerText = m < 10 ? "0" + m : m;
+          secsEl.innerText = s < 10 ? "0" + s : s;
+        }
+      }, 1000);
+
+      // 3. Search Filter
+      if (searchInput) {
+        searchInput.addEventListener("keyup", function () {
+          const query = searchInput.value.toLowerCase().trim();
+          productCards.forEach(function (card) {
+            const title = card.querySelector("h4").innerText.toLowerCase();
+            card.style.display = title.includes(query) ? "flex" : "none";
+          });
+        });
+      }
+
+      // 4. Add Deal Item to Shopping Bag (card.html)
+      addBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const card = btn.closest(".product-card");
+          const name = card.querySelector("h4").innerText;
+          const priceStr = card.querySelector(".new-price").innerText;
+          const img = card.querySelector(".product-img img").src;
+          const priceNum = parseInt(priceStr.replace(/[^0-9]/g, ""));
+
+          myBag.push({ name: name, priceStr: priceStr, priceNum: priceNum, img: img });
+          localStorage.setItem("kalpnaBag", JSON.stringify(myBag));
+          bagBadge.innerText = myBag.length;
+
+          btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+          btn.style.backgroundColor = "#059669";
+          setTimeout(function () {
+            btn.innerHTML = '<i class="fa-solid fa-cart-plus"></i>';
+            btn.style.backgroundColor = "#0B0E26";
+          }, 800);
+        });
+      });
+    });
+  </script>
+  <!-- AI Assistant Script -->
+  <script src="./ai-assistant.js"></script>
+    <script src="./search.js"></script>
+</body>
+</html>
